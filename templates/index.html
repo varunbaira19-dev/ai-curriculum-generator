@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurricuForge - AI Powered Curriculum Design System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="branding-header">
+        <div class="header-content">
+            <h1>CurricuForge</h1>
+            <div id="status-badge" class="status-badge">Checking AI Engine...</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h2 class="hero-title">Transform Skills into Structured Curriculum</h2>
+            <p class="hero-subtitle">Leverage local LLMs to dynamically generate comprehensive, academic, and industry-focused curriculums in seconds. Powered by IBM Granite 3.3 2B.</p>
+        </section>
+
+        <section class="config-section">
+            <div class="glass-card form-container">
+                <form id="curriculum-form">
+                    <div class="form-group">
+                        <label for="skill">Skill / Domain</label>
+                        <input type="text" id="skill" placeholder="e.g. Machine Learning, Full Stack Data Science..." required>
+                    </div>
+                    
+                    <div class="form-group grid-2">
+                        <div>
+                            <label for="level">Education Level</label>
+                            <select id="level" required>
+                                <option value="" disabled selected>Select Level</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="BTech">BTech</option>
+                                <option value="Masters">Masters</option>
+                                <option value="Certification">Certification</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="semesters">Number of Semesters</label>
+                            <select id="semesters" required>
+                                <option value="1">1 Semester</option>
+                                <option value="2">2 Semesters</option>
+                                <option value="3">3 Semesters</option>
+                                <option value="4">4 Semesters</option>
+                                <option value="6">6 Semesters</option>
+                                <option value="8">8 Semesters</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group grid-2">
+                        <div>
+                            <label for="weekly_hours">Weekly Hours</label>
+                            <select id="weekly_hours" required>
+                                <option value="" disabled selected>Select Hours</option>
+                                <option value="10-15">10-15 Hours</option>
+                                <option value="20-25">20-25 Hours</option>
+                                <option value="30-40">30-40 Hours</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="industry_focus">Industry Focus</label>
+                            <input type="text" id="industry_focus" placeholder="e.g. Healthcare, Web3, AI, FinTech" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="primary-btn">
+                        <span class="btn-text">Generate Curriculum</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                    <div id="error-message" class="error-message hidden"></div>
+                </form>
+            </div>
+        </section>
+
+        <section id="results-section" class="results-section hidden">
+            <div class="results-header">
+                <h2 id="program-title" class="program-title">Generated Program</h2>
+                <div class="export-actions">
+                    <button id="download-json" class="secondary-btn">Download JSON</button>
+                    <button id="download-pdf" class="primary-btn">Download PDF</button>
+                </div>
+            </div>
+
+            <div id="semesters-container" class="semesters-container">
+                <!-- Dynamite injection here -->
+            </div>
+
+            <div id="capstone-container" class="capstone-container glass-card hidden">
+                <h3>Final Capstone Project</h3>
+                <p id="capstone-desc"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
